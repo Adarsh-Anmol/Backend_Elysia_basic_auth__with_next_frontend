@@ -1,7 +1,15 @@
-import { Elysia } from "elysia";
+import { Elysia } from 'elysia';
+import { cors } from '@elysiajs/cors';
+import { cookie } from '@elysiajs/cookie';
+import { config } from 'dotenv';
+import authRoutes from './routes/auth';
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+config();
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+const app = new Elysia()
+  .use(cors({ origin: 'http://localhost:3000', credentials: true })) //adjust the cors accordingly when hosting on different platforms
+  .use(cookie())
+  .use(authRoutes)
+  .listen(3001);
+
+console.log('✅ Backend running on http://localhost:3001');
